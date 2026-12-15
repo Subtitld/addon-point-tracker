@@ -40,6 +40,28 @@ case "$(uname -m)" in arm64|aarch64) CMAKE_ARGS="${CMAKE_ARGS/-DCPU_BASELINE=SSE
 build_pins="$(mktemp)"; echo 'scikit-build==0.17.6' > "$build_pins"
 export PIP_BUILD_CONSTRAINT="$build_pins" PIP_CONSTRAINT="$build_pins" CMAKE_POLICY_VERSION_MINIMUM=3.5
 export MAKEFLAGS="-j$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)"
-"$PYTHON" -m pip wheel --no-deps --no-binary opencv-python-headless -w "$OUT" \
-    "opencv-python-headless==$VERSION"
+# The sdist from PyPI, checked by its sha256. Its setup.py insists on the
+# FFmpeg DLL on Windows, which this build leaves out: that rule goes.
+work="$(mktemp -d)"
+"$PYTHON" - "$VERSION" "$work" <<'PY'
+import hashlib, json, sys, tarfile, urllib.request
+version, work = sys.argv[1], sys.argv[2]
+with urllib.request.urlopen(f'https://pypi.org/pypi/opencv-python-headless/{version}/json', timeout=60) as response:
+    entry = next(u for u in json.load(response)['urls'] if u['packagetype'] == 'sdist')
+with urllib.request.urlopen(entry['url'], timeout=600) as response:
+    data = response.read()
+if hashlib.sha256(data).hexdigest() != entry['digests']['sha256']:
+    raise SystemExit('FATAL: the sdist does not match PyPI\'s sha256')
+path = f"{work}/{entry['filename']}"
+open(path, 'wb').write(data)
+with tarfile.open(path) as tar:
+    tar.extractall(work, filter='data')
+setup = f'{work}/opencv_python_headless-{version}/setup.py'
+text = open(setup, encoding='utf-8').read()
+rule = 'if os.name == "nt"\n            else []'
+if rule not in text:
+    raise SystemExit('FATAL: setup.py has changed; check its FFmpeg DLL rule')
+open(setup, 'w', encoding='utf-8').write(text.replace(rule, 'if False\n            else []', 1))
+PY
+"$PYTHON" -m pip wheel --no-deps -w "$OUT" "$work/opencv_python_headless-$VERSION"
 ls "$OUT"/opencv_python_headless-*.whl
