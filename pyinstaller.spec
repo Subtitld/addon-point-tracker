@@ -88,10 +88,10 @@ a = Analysis(
         'unittest', 'pydoc_data',
         # Standard modules the add-on never calls, reached only through
         # optional imports. Each would bring a native library, and with it a
-        # licence to ship. Nothing is downloaded, so ssl goes too, and
-        # OpenSSL's hashes (hashlib falls back to its built-in ones, which
-        # numpy.random's seeding reaches through secrets and hmac).
-        'ssl', '_ssl', '_hashlib', 'bz2', '_bz2', 'lzma', '_lzma', 'compression', '_zstd',
+        # licence to ship. Nothing is downloaded, so ssl goes too. hashlib
+        # (with OpenSSL's libcrypto) stays: numpy.random's seeding reaches it
+        # through secrets and hmac.
+        'ssl', '_ssl', 'bz2', '_bz2', 'lzma', '_lzma', 'compression', '_zstd',
         'sqlite3', '_sqlite3', 'decimal', '_decimal',
         'readline', 'curses', '_curses', '_curses_panel',
     ],
