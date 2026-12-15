@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subtitld-addon-point-tracker"
+version = "26.12.1"
+description = "Subtitld add-on: follow a flat, rigid thing through the video so a subtitle moves with it"
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "Subtitld" }]
+requires-python = ">=3.10"
+
+# OpenCV does the tracking (optical flow, homography, ORB); numpy is what its
+# Python binding hands frames and points over in. The release builds freeze an
+# OpenCV built with only the modules used (tools/build_opencv.sh).
+dependencies = [
+    "numpy>=1.26,<3",
+    "opencv-python-headless>=4.8",
+]
+
+[project.optional-dependencies]
+build = ["pyinstaller>=6.10"]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+point-tracker-addon = "point_tracker_addon.__main__:main"
+
+[tool.setuptools]
+packages = ["point_tracker_addon"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

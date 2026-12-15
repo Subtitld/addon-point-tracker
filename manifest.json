@@ -1,0 +1,32 @@
+{
+  "manifest_version": 1,
+  "id": "point-tracker",
+  "version": "26.12.1",
+  "display_name": "Point tracker",
+  "summary": "Makes a subtitle follow something flat and rigid in the picture, a sign, a screen or a logo: draw a box around it on the preview and its margins are keyed to move with it. Optical flow and a homography with OpenCV, on the CPU, many times faster than real time.",
+  "author": "Subtitld",
+  "homepage": "https://github.com/Subtitld/addon-point-tracker",
+  "license": "GPL-3.0-or-later",
+  "executable": "bin/point-tracker-addon",
+  "protocol": 1,
+  "startup_timeout_sec": 30,
+  "min_subtitld": "27.01",
+  "platforms": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "tasks": [
+    "video.track"
+  ],
+  "trackers": [
+    {
+      "id": "surface",
+      "name": "Flat surface",
+      "kind": "surface",
+      "speed": "fast",
+      "frames": "gray"
+    }
+  ],
+  "compute": "cpu"
+}
