@@ -130,7 +130,7 @@ jobs:
             echo "$f" >> "$GITHUB_ENV"; echo "$f.sha256" >> "$GITHUB_ENV"
           done
           echo "EOF" >> "$GITHUB_ENV"
-          pip install -q -c constraints.txt pytest numpy
+          pip install -q -c constraints.txt pytest numpy opencv-python-headless
 
       - name: Build OpenCV with the tracker's modules
         if: matrix.platform_label != 'linux-x86_64'
