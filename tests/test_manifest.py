@@ -30,8 +30,9 @@ def test_manifest_lists_what_the_code_offers():
     assert MANIFEST['trackers'] == addon.TRACKERS == addon.hello()['capabilities'][0]['trackers']
     assert MANIFEST['compute'] == 'cpu'
     assert MANIFEST['executable'] == 'bin/point-tracker-addon'
-    # Not Haiku yet: its OpenCV package lacks video, calib3d and features2d.
-    assert set(MANIFEST['platforms']) == {'linux', 'macos', 'windows'}
+    # Haiku runs from source on HaikuPorts' Python, with its own cv2 (tools/build_haiku.py).
+    assert set(MANIFEST['platforms']) == {'linux', 'macos', 'windows', 'haiku'}
+    assert MANIFEST['haiku_packages'] == ['python3.14', 'numpy_python3.14']
     assert MANIFEST['license'] == 'GPL-3.0-or-later'
     # video.track arrives with 27.01.
     assert MANIFEST['min_subtitld'] == '27.01'

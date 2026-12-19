@@ -13,8 +13,10 @@ changes shape in ways it cannot follow, and the box drifts.
 - Runs on the CPU, with OpenCV: about 5 ms a frame at 1080p on a desktop
   processor, so a subtitle tracks in a fraction of its own length.
 - No model, nothing downloaded, nothing leaves the computer.
-- Linux, macOS and Windows. Haiku will follow once its OpenCV package
-  carries optical flow, homography and ORB.
+- Linux, macOS, Windows and Haiku. On Haiku it runs on HaikuPorts' Python
+  and numpy, with its own OpenCV built there with the tracker's modules
+  (`tools/build_opencv_haiku.sh`, `tools/build_haiku.py`), as HaikuPorts'
+  OpenCV packages lack optical flow, homography and ORB.
 
 ## How it works
 

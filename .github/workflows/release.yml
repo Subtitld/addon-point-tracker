@@ -342,7 +342,8 @@ jobs:
             time; when something crosses the thing, it finds it again by its features. No
             model, nothing downloaded.
 
-            Linux, macOS and Windows; Haiku will follow.
+            Linux, macOS and Windows from this workflow; the Haiku archive is built on Haiku and
+            attached by hand (tools/build_haiku.py).
 
             The add-on is GPL-3.0-or-later. Each archive carries `THIRD_PARTY_LICENSES/` with
             the licence of everything frozen into it (OpenCV, built from source with only the

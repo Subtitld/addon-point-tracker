@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "subtitld-addon-point-tracker"
-version = "26.12.1"
+version = "26.12.2"
 description = "Subtitld add-on: follow a flat, rigid thing through the video so a subtitle moves with it"
 readme = "README.md"
 license = { text = "GPL-3.0-or-later" }
